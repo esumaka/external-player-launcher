@@ -1,5 +1,13 @@
+.tmp/
+.stash-source/
+.agents/
+/.workspace/
 node_modules/
 dist/
-.env*
+.pnpm-store/
+.env
+.env.*
+.tmp-*
 !.env.example
-AGENTS*
+/AGENTS.md
+skills-lock.json
