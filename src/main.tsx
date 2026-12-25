@@ -839,32 +839,46 @@ declare const __PLUGIN_VERSION__: string;
   }
 
   // Patch the ScenePage to add a new tab for external player launcher
-  PluginApi.patch.after(
+  PluginApi.patch.before(
     "ScenePage.Tabs",
-    function (props: any, _: any, original: any) {
+    function (props: any, context: any) {
       const settings = readSettings();
-      if (!settings.showSceneDetailButtons) return original;
+      if (!settings.showSceneDetailButtons) return [props, context];
 
-      original.props.children.push(
-        <ExternalPlayerTabLabel />
-      );
-
-      return original;
+      return [
+        {
+          ...props,
+          children: (
+            <>
+              {props.children}
+              <ExternalPlayerTabLabel />
+            </>
+          ),
+        },
+        context,
+      ];
     }
   );
 
   // Patch the ScenePage.TabContent to add buttons for open external player
-  PluginApi.patch.after(
+  PluginApi.patch.before(
     "ScenePage.TabContent",
-    function (props: any, _: any, original: any) {
+    function (props: any, context: any) {
       const settings = readSettings();
-      if (!settings.showSceneDetailButtons) return original;
+      if (!settings.showSceneDetailButtons) return [props, context];
 
-      original.props.children.push(
-        <ExternalPlayerTabContent sceneProps={props} />
-      );
-
-      return original;
+      return [
+        {
+          ...props,
+          children: (
+            <>
+              {props.children}
+              <ExternalPlayerTabContent sceneProps={props} />
+            </>
+          ),
+        },
+        context,
+      ];
     }
   );
 
