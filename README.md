@@ -120,6 +120,11 @@ Pull requests and issues are welcome.
 
 ## Changelog
 
+### 1.2.1
+
+- Fixed scene detail pages showing an error when other plugins also patch scene detail page components. The player tab now uses `PluginApi.patch.before` to append its label and content.
+- Aligned shared dependency version ranges with Stash `v0.32.1`.
+
 ### 1.2.0
 
 - Added player buttons to the scene detail page toolbar.
